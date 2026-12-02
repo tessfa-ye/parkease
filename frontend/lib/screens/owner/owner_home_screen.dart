@@ -5,7 +5,8 @@ import 'owner_dashboard_screen.dart';
 import 'owner_spaces_screen.dart';
 import 'owner_bookings_screen.dart';
 
-/// Owner/Host home screen with navigation
+/// Owner/Host home screen with optimized 3-tab navigation
+/// Clean management without clutter: Dashboard | Manage | Earnings
 class OwnerHomeScreen extends StatefulWidget {
   final int initialIndex;
   const OwnerHomeScreen({super.key, this.initialIndex = 0});
@@ -24,10 +25,10 @@ class _OwnerHomeScreenState extends State<OwnerHomeScreen> {
     super.initState();
     _currentIndex = widget.initialIndex;
     _screens = [
-      const OwnerDashboardScreen(),
-      const OwnerSpacesScreen(),
-      const OwnerBookingsScreen(),
-      const ProfileScreen(),
+      const OwnerDashboardScreen(),    // Tab 1: Dashboard (today's revenue, occupancy, alerts)
+      const OwnerSpacesScreen(),       // Tab 2: Manage (locations, pricing, hours)
+      const OwnerBookingsScreen(),     // Tab 3: Earnings (payout history, withdrawals)
+      ProfileScreen(),                 // Tab 4: Profile (role switch button) - not const
     ];
   }
 
@@ -57,26 +58,30 @@ class _OwnerHomeScreenState extends State<OwnerHomeScreen> {
             });
           },
           type: BottomNavigationBarType.fixed,
-          selectedItemColor: AppColors.primary,
+          selectedItemColor: const Color(0xFFEA580C),
           unselectedItemColor: AppColors.textSecondary,
           selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
           unselectedLabelStyle: const TextStyle(fontSize: 12),
           items: [
+            // Tab 1: Dashboard - Today's revenue, live occupancy, alerts
             BottomNavigationBarItem(
-              icon: const Icon(Icons.trending_up_outlined),
-              activeIcon: const Icon(Icons.trending_up),
+              icon: const Icon(Icons.dashboard_outlined),
+              activeIcon: const Icon(Icons.dashboard),
+              label: 'Dashboard',
+            ),
+            // Tab 2: Manage - Manage parking locations, pricing, hours, attendants
+            BottomNavigationBarItem(
+              icon: const Icon(Icons.settings_outlined),
+              activeIcon: const Icon(Icons.settings),
+              label: 'Manage',
+            ),
+            // Tab 3: Earnings - Payout history, withdrawals, financial reports
+            BottomNavigationBarItem(
+              icon: const Icon(Icons.wallet_outlined),
+              activeIcon: const Icon(Icons.wallet),
               label: 'Earnings',
             ),
-            BottomNavigationBarItem(
-              icon: const Icon(Icons.home_outlined),
-              activeIcon: const Icon(Icons.home),
-              label: 'Spaces',
-            ),
-            BottomNavigationBarItem(
-              icon: const Icon(Icons.receipt_long_outlined),
-              activeIcon: const Icon(Icons.receipt_long),
-              label: 'Bookings',
-            ),
+            // Tab 4: Profile - Role switching & account settings
             BottomNavigationBarItem(
               icon: const Icon(Icons.person_outline),
               activeIcon: const Icon(Icons.person),
