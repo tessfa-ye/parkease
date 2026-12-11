@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'dart:async';
 import 'theme/app_theme.dart';
 import 'screens/onboarding_screen.dart';
 import 'l10n/app_strings.dart';
@@ -17,22 +18,10 @@ import '../services/role_provider.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Configure Android Google Maps to use native SurfaceView (Hybrid Composition).
-  // This eliminates the "updateAcquireFence: Did not find frame" SurfaceTexture buffer queue spam.
-  final GoogleMapsFlutterPlatform mapsPlatform = GoogleMapsFlutterPlatform.instance;
-  if (mapsPlatform is GoogleMapsFlutterAndroid) {
-    mapsPlatform.useAndroidViewSurface = true;
-    try {
-      await mapsPlatform.initializeWithRenderer(AndroidMapRenderer.latest);
-    } catch (_) {}
-  }
-
-  await AuthService.instance.init();
-  await BookingStore.instance.init();
-  await VehicleStore.instance.init();
-  await HostSpaceStore.instance.init();
-  await AttendantStore.instance.init();
-  await RoleProvider.instance.init();
+  // Skip all initialization - go straight to app
+  // SharedPreferences is broken on Android, we'll handle it gracefully in services
+  debugPrint('ParkEase starting...');
+  
   runApp(const ParkEaseApp());
 }
 

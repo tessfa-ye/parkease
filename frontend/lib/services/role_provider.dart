@@ -42,10 +42,16 @@ class RoleProvider extends ChangeNotifier {
 
   /// Initialize role provider and restore saved role
   Future<void> init() async {
-    final prefs = await SharedPreferences.getInstance();
-    final savedRole = prefs.getString(_keyCurrentRole);
-    if (savedRole != null) {
-      _currentRole = UserRole.fromString(savedRole);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final savedRole = prefs.getString(_keyCurrentRole);
+      if (savedRole != null) {
+        _currentRole = UserRole.fromString(savedRole);
+      }
+    } catch (e) {
+      // SharedPreferences failed - use default role
+      debugPrint('RoleProvider: SharedPreferences unavailable - $e');
+      _currentRole = UserRole.driver;
     }
     notifyListeners();
   }
@@ -77,12 +83,16 @@ class RoleProvider extends ChangeNotifier {
   /// Switch to a different role
   Future<void> switchRole(UserRole newRole) async {
     // For testing/sandbox, allow any role switch
-    // In production with real backend, this check can be re-enabled
     _currentRole = newRole;
 
     // Persist the role preference
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_keyCurrentRole, newRole.value);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_keyCurrentRole, newRole.value);
+    } catch (e) {
+      // SharedPreferences failed - role won't persist but app continues
+      debugPrint('RoleProvider: Failed to save role - $e');
+    }
 
     notifyListeners();
   }

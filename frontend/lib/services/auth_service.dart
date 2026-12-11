@@ -40,22 +40,32 @@ class AuthService extends ChangeNotifier {
   }
 
   Future<void> init() async {
-    final prefs = await SharedPreferences.getInstance();
-    _token = prefs.getString(_keyToken);
-    _phone = prefs.getString(_keyPhone);
-    _name = prefs.getString(_keyName);
-    _role = prefs.getString(_keyRole);
-    
-    // Load user roles if available
-    final rolesJson = prefs.getString(_keyUserRoles);
-    if (rolesJson != null) {
-      try {
-        _userRoles = List<String>.from(jsonDecode(rolesJson));
-      } catch (_) {
-        _userRoles = null;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      _token = prefs.getString(_keyToken);
+      _phone = prefs.getString(_keyPhone);
+      _name = prefs.getString(_keyName);
+      _role = prefs.getString(_keyRole);
+      
+      // Load user roles if available
+      final rolesJson = prefs.getString(_keyUserRoles);
+      if (rolesJson != null) {
+        try {
+          _userRoles = List<String>.from(jsonDecode(rolesJson));
+        } catch (_) {
+          _userRoles = null;
+        }
       }
+      notifyListeners();
+    } catch (e) {
+      // SharedPreferences failed - continue without persistence
+      debugPrint('AuthService: SharedPreferences unavailable - $e');
+      _token = null;
+      _phone = null;
+      _name = null;
+      _role = null;
+      _userRoles = null;
     }
-    notifyListeners();
   }
 
   /// Request OTP for a phone number
